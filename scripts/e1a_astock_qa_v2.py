@@ -14,13 +14,14 @@ import sys
 import time
 from pathlib import Path
 
-KB = Path(r"legalwiki-kb")
+# 路径：相对路径 + 正斜杠（跨平台可用，POSIX/Windows 通用），相对运行目录解析。
+KB = Path("legalwiki-kb")
 sys.path.insert(0, str(KB))
 sys.path.insert(0, str(KB / "scripts"))
 import x1_run as xr  # noqa: E402
 from legalwiki.retrieval import rerank  # noqa: E402
 
-ASTOCK = Path(r"data/astock")
+ASTOCK = Path("data/astock")
 OUT = KB / "eval" / "astock"
 DB = ASTOCK / "astock_corpus.db"
 CORPUS_IDX = OUT / "corpus_index.json"

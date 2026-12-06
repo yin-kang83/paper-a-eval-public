@@ -6,7 +6,7 @@
   利润表     .../vDOWN_ProfitStatement/...
   现金流量表 .../vDOWN_CashFlow/...
 解析：第 1 行=报告日期，第 2 行=单位（元/千元…），其余行=科目+各期数值。
-落库：data/astock\astock_facts.db(company,statement,item,period,value_yuan)
+落库：data/astock/astock_facts.db(company,statement,item,period,value_yuan)
 校验：与康正案例真值对照。
 """
 from __future__ import annotations
@@ -18,9 +18,10 @@ import time
 import urllib.request
 from pathlib import Path
 
-ASTOCK = Path(r"data/astock")
-LC = Path(r"data\E迁移-20261111\康正财务智能体\data\listed_companies")
-KB = Path(r"legalwiki-kb")
+# 路径：相对路径 + 正斜杠（跨平台可用，POSIX/Windows 通用），相对运行目录解析。
+ASTOCK = Path("data/astock")
+LC = Path("data/E迁移-20261111/康正财务智能体/data/listed_companies")
+KB = Path("legalwiki-kb")
 FACTS_DB = ASTOCK / "astock_facts.db"
 UA = "Mozilla/5.0"
 BASE = "https://money.finance.sina.com.cn/corp/go.php"
@@ -146,7 +147,7 @@ if __name__ == "__main__":
                 "000001", "000002", "000063", "000100", "000651", "000858",
                 "600000", "600036", "600519", "601318", "601398", "601857"}
     import json as _json
-    sample = Path(r"data\E迁移-20261111\康正财务智能体\data\listed_companies\sample_300_20261026.json")
+    sample = Path("data/E迁移-20261111/康正财务智能体/data/listed_companies/sample_300_20261026.json")
     codes = list(existing)
     if sample.exists():
         for r in _json.loads(sample.read_text(encoding="utf-8")):

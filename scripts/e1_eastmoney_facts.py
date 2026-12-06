@@ -4,7 +4,7 @@
 接口：https://datacenter-web.eastmoney.com/api/data/v1/get
 报表：RPT_F10_FINANCE_GBALANCE（资产负债表）/ RPT_F10_FINANCE_GINCOME（利润表）
 过滤：REPORT_DATE='YYYY-12-31'；字段映射见 FIELD_MAP。
-落库：data/astock\eastmoney_facts.db(company, period, item, value_yuan)
+落库：data/astock/eastmoney_facts.db(company, period, item, value_yuan)
 """
 from __future__ import annotations
 
@@ -16,7 +16,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-ASTOCK = Path(r"data/astock")
+# 路径：相对路径 + 正斜杠（跨平台可用，POSIX/Windows 通用），相对运行目录解析。
+ASTOCK = Path("data/astock")
 FACTS_DB = ASTOCK / "astock_facts.db"
 EM_DB = ASTOCK / "eastmoney_facts.db"
 UA = "Mozilla/5.0"

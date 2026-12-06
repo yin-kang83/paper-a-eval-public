@@ -12,8 +12,9 @@ import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 
-KB = Path(r"legalwiki-kb")
-VER_DB = Path(r"data/astock\fact_verification.db")
+# 路径：相对路径 + 正斜杠（跨平台可用，POSIX/Windows 通用），相对运行目录解析。
+KB = Path("legalwiki-kb")
+VER_DB = Path("data/astock/fact_verification.db")
 OUT = KB / "eval" / "astock"
 SCALES = (1e-4, 1e-3, 1e-2, 1e2, 1e3, 1e4)
 DEF_PAIRS = {"营业收入", "营业总收入", "净利润", "归属于母公司股东的净利润",

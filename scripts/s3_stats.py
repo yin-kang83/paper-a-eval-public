@@ -14,7 +14,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
-KB = Path(r"legalwiki-kb")
+# 路径：相对路径 + 正斜杠（跨平台可用，POSIX/Windows 通用），相对运行目录解析。
+KB = Path("legalwiki-kb")
 SHEET = KB / "eval/astock/s3_annotation_sheet.csv"
 OUT = KB / "eval/astock"
 

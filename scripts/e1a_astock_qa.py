@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """E1a · A股年报真实问答：闭卷 vs 检索（同源/held-out）。
 
-数据：data/astock\*.txt（6 份 2023 年报，★官方巨潮下载）
+数据：data/astock/*.txt（6 份 2023 年报，★官方巨潮下载）
 题：从案例库 facts.items 的期末金额自动生成（单位亿元，两位小数），答案逐字于年报。
 三条件：
   A 闭卷（无文档）
@@ -20,16 +20,17 @@ import sys
 import time
 from pathlib import Path
 
-KB = Path(r"legalwiki-kb")
+# 路径：相对路径 + 正斜杠（跨平台可用，POSIX/Windows 通用），相对运行目录解析。
+KB = Path("legalwiki-kb")
 sys.path.insert(0, str(KB))
 sys.path.insert(0, str(KB / "scripts"))
 import x1_run as xr  # noqa: E402
 from legalwiki.retrieval import rerank  # noqa: E402
 
-ASTOCK = Path(r"data/astock")
+ASTOCK = Path("data/astock")
 OUT = KB / "eval" / "astock"
 DB = ASTOCK / "astock_corpus.db"
-LC = Path(r"data\E迁移-20261111\康正财务智能体\data\listed_companies")
+LC = Path("data/E迁移-20261111/康正财务智能体/data/listed_companies")
 COMPANIES = {"601111", "601919", "601186", "601669", "001965", "600377"}
 
 

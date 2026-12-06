@@ -21,8 +21,9 @@ import sqlite3
 from collections import Counter
 from pathlib import Path
 
-VER = Path(r"data/astock\fact_verification.db")
-KB = Path(r"legalwiki-kb")
+# 路径：相对路径 + 正斜杠（跨平台可用，POSIX/Windows 通用），相对运行目录解析。
+VER = Path("data/astock/fact_verification.db")
+KB = Path("legalwiki-kb")
 OUT = KB / "eval/astock"
 TOL_REL = 0.01
 TOL_ABS = 1e6  # 100 万元（元单位）

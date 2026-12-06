@@ -13,8 +13,9 @@ import json
 import time
 from pathlib import Path
 
-LC = Path(r"data\E迁移-20261111\康正财务智能体\data\listed_companies")
-OUT = Path(r"legalwiki-kb\eval\astock")
+# 路径：相对路径 + 正斜杠（跨平台可用，POSIX/Windows 通用），相对运行目录解析。
+LC = Path("data/E迁移-20261111/康正财务智能体/data/listed_companies")
+OUT = Path("legalwiki-kb/eval/astock")
 TOL = 0.01
 
 
