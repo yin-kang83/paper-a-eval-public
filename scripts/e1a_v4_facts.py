@@ -16,12 +16,13 @@ import sys
 import time
 from pathlib import Path
 
-KB = Path(r"legalwiki-kb")
+# 路径：相对路径 + 正斜杠（跨平台可用，POSIX/Windows 通用），相对运行目录解析。
+KB = Path("legalwiki-kb")
 sys.path.insert(0, str(KB))
 sys.path.insert(0, str(KB / "scripts"))
 import x1_run as xr  # noqa: E402
 
-FACTS = Path(r"data/astock\astock_facts.db")
+FACTS = Path("data/astock/astock_facts.db")
 OUT = KB / "eval" / "astock"
 ITEMS = ["货币资金", "资产总计", "负债合计", "应收账款", "存货", "使用权资产", "租赁负债",
          "营业收入", "营业总收入", "净利润", "归属于母公司股东的净利润"]

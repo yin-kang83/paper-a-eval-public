@@ -14,9 +14,10 @@ import sqlite3
 import sys
 from pathlib import Path
 
-KB = Path(r"legalwiki-kb")
-FACTS_DB = Path(r"data/astock\astock_facts.db")
-VER_DB = Path(r"data/astock\fact_verification.db")
+# 路径：相对路径 + 正斜杠（跨平台可用，POSIX/Windows 通用），相对运行目录解析。
+KB = Path("legalwiki-kb")
+FACTS_DB = Path("data/astock/astock_facts.db")
+VER_DB = Path("data/astock/fact_verification.db")
 ITEMS = ["货币资金", "资产总计", "负债合计", "应收账款", "存货", "使用权资产", "租赁负债",
          "营业收入", "营业总收入", "净利润", "归属于母公司股东的净利润",
          "无形资产", "固定资产", "长期待摊费用", "应付账款", "合同负债", "预付款项",

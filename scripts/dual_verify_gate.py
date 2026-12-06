@@ -5,7 +5,7 @@
   python scripts/dual_verify_gate.py                 # 全量验证
   python scripts/dual_verify_gate.py --sample 20     # 额外输出 20 条人工复核清单
 输出：
-  data/astock\fact_verification.db   (每事实状态)
+  data/astock/fact_verification.db   (每事实状态)
   eval/astock/dual_gate.json / .md
   eval/astock/dual_gate_sample.csv（抽样清单）
 """
@@ -49,8 +49,9 @@ def refine(vers: list[Verification]) -> tuple[list[Verification], dict]:
         refined.append(v)
     return refined, buckets
 
-ASTOCK = Path(r"data/astock")
-LC = Path(r"data\E迁移-20261111\康正财务智能体\data\listed_companies")
+# 路径：相对路径 + 正斜杠（跨平台可用，POSIX/Windows 通用），相对运行目录解析。
+ASTOCK = Path("data/astock")
+LC = Path("data/E迁移-20261111/康正财务智能体/data/listed_companies")
 FACTS_DB = ASTOCK / "astock_facts.db"
 VER_DB = ASTOCK / "fact_verification.db"
 OUT = KB / "eval" / "astock"

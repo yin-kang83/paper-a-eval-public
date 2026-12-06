@@ -14,9 +14,10 @@ import json
 import sqlite3
 from pathlib import Path
 
-ASTOCK = Path(r"data/astock")
-LC = Path(r"data\E迁移-20261111\康正财务智能体\data\listed_companies")
-KB = Path(r"legalwiki-kb")
+# 路径：相对路径 + 正斜杠（跨平台可用，POSIX/Windows 通用），相对运行目录解析。
+ASTOCK = Path("data/astock")
+LC = Path("data/E迁移-20261111/康正财务智能体/data/listed_companies")
+KB = Path("legalwiki-kb")
 FACTS = ASTOCK / "astock_facts.db"
 PDF2 = ASTOCK / "astock_rows2.db"
 PDF5 = ASTOCK / "astock_rows5.db"
